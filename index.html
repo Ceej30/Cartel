@@ -1,0 +1,1395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketing ng alpha</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400;1,500&family=Playfair+Display:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --petal-color: #e8567c;
+      --petal-color2: #f2799a;
+      --petal-color3: #d94470;
+      --center-color: #f6c343;
+      --leaf-color: #5da66a;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #1a0a1e 0%, #2d1233 30%, #1a0a1e 60%, #0d0511 100%);
+      overflow: hidden;
+      font-family: 'Lora', serif;
+      touch-action: manipulation;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* Floating particles background */
+    .particles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 150, 180, 0.4);
+      border-radius: 50%;
+      animation: floatParticle linear infinite;
+    }
+
+    @keyframes floatParticle {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(720deg); opacity: 0; }
+    }
+
+    /* Book Container */
+    .book-container {
+      perspective: 1800px;
+      width: 90vw;
+      max-width: 600px;
+      height: 80vh;
+      max-height: 750px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .book {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+    }
+
+    /* Pages */
+    .page {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      transform-origin: left center;
+      transition: transform 1.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .page.flipped {
+      transform: rotateY(-180deg);
+    }
+
+    .page-front,
+    .page-back {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      backface-visibility: hidden;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+
+    .page-front {
+      z-index: 2;
+    }
+
+    .page-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Page 1 - Letter */
+    .page-1-front {
+      background: linear-gradient(170deg, #fef6f0 0%, #fde8dc 40%, #f9d5c4 100%);
+      box-shadow: inset 0 0 60px rgba(200, 150, 120, 0.15), 4px 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .page-1-back {
+      background: linear-gradient(170deg, #f5ebe4 0%, #edd5c8 100%);
+      box-shadow: inset 0 0 40px rgba(180, 140, 110, 0.1), -4px 4px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Page 2 - Flower */
+    .page-2-front {
+      background: linear-gradient(170deg, #fef6f0 0%, #fde8dc 40%, #f9d5c4 100%);
+      box-shadow: inset 0 0 60px rgba(200, 150, 120, 0.15), 4px 4px 20px rgba(0,0,0,0.3);
+    }
+
+    .page-2-back {
+      background: linear-gradient(170deg, #f5ebe4 0%, #edd5c8 100%);
+      box-shadow: inset 0 0 40px rgba(180, 140, 110, 0.1), -4px 4px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Letter styling */
+    .letter-content {
+      padding: 2rem 2.5rem;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: relative;
+    }
+
+    .letter-content::before {
+      content: '';
+      position: absolute;
+      top: 15px;
+      bottom: 15px;
+      left: 15px;
+      right: 15px;
+      border: 2px solid rgba(200, 150, 120, 0.2);
+      border-radius: 4px;
+      pointer-events: none;
+    }
+
+    .letter-date {
+      font-family: 'Dancing Script', cursive;
+      color: #b07a5a;
+      font-size: 0.95rem;
+      text-align: right;
+      margin-bottom: 1.5rem;
+    }
+
+    .letter-greeting {
+      font-family: 'Dancing Script', cursive;
+      color: #8b4c3b;
+      font-size: 1.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .letter-body {
+      color: #6b4a3a;
+      font-size: 0.95rem;
+      line-height: 1.9;
+      font-style: italic;
+      flex: 1;
+    }
+
+    .letter-body p {
+      margin-bottom: 0.8rem;
+      opacity: 0;
+      transform: translateY(10px);
+      animation: fadeInLetter 0.6s ease forwards;
+    }
+
+    .letter-body p:nth-child(1) { animation-delay: 0.3s; }
+    .letter-body p:nth-child(2) { animation-delay: 0.6s; }
+    .letter-body p:nth-child(3) { animation-delay: 0.9s; }
+    .letter-body p:nth-child(4) { animation-delay: 1.2s; }
+
+    @keyframes fadeInLetter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .letter-sign {
+      font-family: 'Dancing Script', cursive;
+      color: #c06070;
+      font-size: 1.4rem;
+      text-align: right;
+      margin-top: 1rem;
+    }
+
+    .letter-heart {
+      text-align: right;
+      font-size: 1.2rem;
+      animation: heartBeat 1.5s ease infinite;
+    }
+
+    @keyframes heartBeat {
+      0%, 100% { transform: scale(1); }
+      15% { transform: scale(1.15); }
+      30% { transform: scale(1); }
+      45% { transform: scale(1.1); }
+    }
+
+    /* Wax seal */
+    .wax-seal {
+      position: absolute;
+      bottom: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 60px;
+      background: radial-gradient(circle at 40% 35%, #d44, #a22, #811);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 2px 3px 10px rgba(0,0,0,0.3), inset 0 -2px 4px rgba(0,0,0,0.2);
+      opacity: 0;
+      animation: sealAppear 0.5s ease 1.5s forwards;
+    }
+
+    .wax-seal span {
+      font-size: 1.5rem;
+    }
+
+    @keyframes sealAppear {
+      to { opacity: 1; }
+    }
+
+    /* Flower Page */
+    .flower-page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 2rem;
+      position: relative;
+    }
+
+    .flower-message {
+      font-family: 'Dancing Script', cursive;
+      color: #8b4c3b;
+      font-size: 1.6rem;
+      text-align: center;
+      margin-bottom: 1.5rem;
+      opacity: 0;
+    }
+
+    .flower-message.visible {
+      animation: fadeSlideUp 1s ease 0.5s forwards;
+    }
+
+    @keyframes fadeSlideUp {
+      to { opacity: 1; transform: translateY(0); }
+      from { transform: translateY(20px); }
+    }
+
+    /* 3D Flower */
+    .flower-scene {
+      width: 250px;
+      height: 280px;
+      perspective: 600px;
+      position: relative;
+      opacity: 0;
+      transform: scale(0.3);
+    }
+
+    .flower-scene.visible {
+      animation: flowerBloom 1.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s forwards;
+    }
+
+    @keyframes flowerBloom {
+      0% { opacity: 0; transform: scale(0.3) rotate(-20deg); }
+      60% { opacity: 1; transform: scale(1.1) rotate(5deg); }
+      100% { opacity: 1; transform: scale(1) rotate(0deg); }
+    }
+
+    .flower-3d {
+      width: 100%;
+      height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      animation: gentleSpin 12s linear infinite;
+    }
+
+    .flower-scene.visible .flower-3d {
+      animation: gentleSpin 12s linear infinite;
+    }
+
+    @keyframes gentleSpin {
+      0% { transform: rotateY(0deg) rotateX(5deg); }
+      100% { transform: rotateY(360deg) rotateX(5deg); }
+    }
+
+    /* Petals - Layer 1 (outer) */
+    .petal-layer {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      top: 0;
+      left: 0;
+      transform-style: preserve-3d;
+    }
+
+    .petal {
+      position: absolute;
+      width: 50px;
+      height: 70px;
+      top: 50%;
+      left: 50%;
+      margin-left: -25px;
+      margin-top: -70px;
+      border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+      transform-origin: center bottom;
+      opacity: 0.92;
+      box-shadow: inset 0 -10px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Layer 1 - Outer petals */
+    .petal.l1 {
+      background: linear-gradient(to bottom, var(--petal-color2), var(--petal-color));
+      width: 55px;
+      height: 80px;
+      margin-left: -27.5px;
+      margin-top: -80px;
+    }
+
+    .petal.l1:nth-child(1) { transform: rotateY(0deg) rotateX(-30deg) translateZ(8px); }
+    .petal.l1:nth-child(2) { transform: rotateY(45deg) rotateX(-30deg) translateZ(8px); }
+    .petal.l1:nth-child(3) { transform: rotateY(90deg) rotateX(-30deg) translateZ(8px); }
+    .petal.l1:nth-child(4) { transform: rotateY(135deg) rotateX(-30deg) translateZ(8px); }
+    .petal.l1:nth-child(5) { transform: rotateY(180deg) rotateX(-30deg) translateZ(8px); }
+    .petal.l1:nth-child(6) { transform: rotateY(225deg) rotateX(-30deg) translateZ(8px); }
+    .petal.l1:nth-child(7) { transform: rotateY(270deg) rotateX(-30deg) translateZ(8px); }
+    .petal.l1:nth-child(8) { transform: rotateY(315deg) rotateX(-30deg) translateZ(8px); }
+
+    /* Layer 2 - Inner petals */
+    .petal.l2 {
+      background: linear-gradient(to bottom, #f9a0b8, var(--petal-color));
+      width: 42px;
+      height: 60px;
+      margin-left: -21px;
+      margin-top: -60px;
+    }
+
+    .petal.l2:nth-child(1) { transform: rotateY(22deg) rotateX(-40deg) translateZ(14px); }
+    .petal.l2:nth-child(2) { transform: rotateY(67deg) rotateX(-40deg) translateZ(14px); }
+    .petal.l2:nth-child(3) { transform: rotateY(112deg) rotateX(-40deg) translateZ(14px); }
+    .petal.l2:nth-child(4) { transform: rotateY(157deg) rotateX(-40deg) translateZ(14px); }
+    .petal.l2:nth-child(5) { transform: rotateY(202deg) rotateX(-40deg) translateZ(14px); }
+    .petal.l2:nth-child(6) { transform: rotateY(247deg) rotateX(-40deg) translateZ(14px); }
+    .petal.l2:nth-child(7) { transform: rotateY(292deg) rotateX(-40deg) translateZ(14px); }
+    .petal.l2:nth-child(8) { transform: rotateY(337deg) rotateX(-40deg) translateZ(14px); }
+
+    /* Layer 3 - Center petals */
+    .petal.l3 {
+      background: linear-gradient(to bottom, #fcc, var(--petal-color3));
+      width: 30px;
+      height: 42px;
+      margin-left: -15px;
+      margin-top: -42px;
+    }
+
+    .petal.l3:nth-child(1) { transform: rotateY(10deg) rotateX(-50deg) translateZ(18px); }
+    .petal.l3:nth-child(2) { transform: rotateY(70deg) rotateX(-50deg) translateZ(18px); }
+    .petal.l3:nth-child(3) { transform: rotateY(130deg) rotateX(-50deg) translateZ(18px); }
+    .petal.l3:nth-child(4) { transform: rotateY(190deg) rotateX(-50deg) translateZ(18px); }
+    .petal.l3:nth-child(5) { transform: rotateY(250deg) rotateX(-50deg) translateZ(18px); }
+    .petal.l3:nth-child(6) { transform: rotateY(310deg) rotateX(-50deg) translateZ(18px); }
+
+    /* Flower center */
+    .flower-center {
+      position: absolute;
+      width: 28px;
+      height: 28px;
+      top: 50%;
+      left: 50%;
+      margin-left: -14px;
+      margin-top: -14px;
+      background: radial-gradient(circle at 40% 35%, #ffe066, var(--center-color), #d4a020);
+      border-radius: 50%;
+      transform: translateZ(22px);
+      box-shadow: 0 0 15px rgba(246, 195, 67, 0.5), inset 0 -3px 6px rgba(0,0,0,0.15);
+    }
+
+    .flower-center::after {
+      content: '';
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      top: 6px;
+      left: 6px;
+      background: rgba(255,255,255,0.3);
+      border-radius: 50%;
+    }
+
+    /* Stem */
+    .stem {
+      position: absolute;
+      width: 6px;
+      height: 100px;
+      top: 50%;
+      left: 50%;
+      margin-left: -3px;
+      background: linear-gradient(to bottom, #4a8c55, var(--leaf-color), #3d7a47);
+      border-radius: 3px;
+      transform: translateZ(0px);
+    }
+
+    /* Leaves */
+    .leaf {
+      position: absolute;
+      width: 40px;
+      height: 20px;
+      background: linear-gradient(135deg, #5da66a, #3d8c4a);
+      border-radius: 0 50% 50% 0;
+      transform-origin: left center;
+    }
+
+    .leaf-left {
+      top: 55%;
+      left: 50%;
+      margin-left: -3px;
+      transform: translateZ(2px) rotateZ(30deg) scaleX(-1);
+      border-radius: 50% 0 0 50%;
+      transform-origin: right center;
+    }
+
+    .leaf-right {
+      top: 65%;
+      left: 50%;
+      margin-left: 3px;
+      transform: translateZ(2px) rotateZ(-25deg);
+    }
+
+    /* Floating mini petals */
+    .floating-petal {
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      background: var(--petal-color);
+      border-radius: 50% 0 50% 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .floating-petal.visible {
+      animation: floatAway 3s ease-out forwards;
+    }
+
+    @keyframes floatAway {
+      0% { opacity: 0.8; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--tx), var(--ty)) rotate(var(--tr)) scale(0.3); }
+    }
+
+    /* Sparkle effect */
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: #fff;
+      border-radius: 50%;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .sparkle.visible {
+      animation: sparklePop 1s ease-out forwards;
+    }
+
+    @keyframes sparklePop {
+      0% { opacity: 0; transform: scale(0); }
+      50% { opacity: 1; transform: scale(1.2); }
+      100% { opacity: 0; transform: scale(0) translateY(-20px); }
+    }
+
+    /* Flower bottom text */
+    .flower-bottom-text {
+      font-family: 'Playfair Display', serif;
+      color: #a0605a;
+      font-size: 0.9rem;
+      text-align: center;
+      margin-top: 1rem;
+      font-style: italic;
+      opacity: 0;
+    }
+
+    .flower-bottom-text.visible {
+      animation: fadeSlideUp 1s ease 1.2s forwards;
+    }
+
+    /* Navigation */
+    .nav-hint {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: rgba(160, 96, 90, 0.6);
+      font-size: 0.8rem;
+      font-style: italic;
+      animation: hintPulse 2s ease infinite;
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.5; }
+      50% { opacity: 1; }
+    }
+
+    .nav-arrow {
+      display: inline-block;
+      animation: arrowBounce 1.5s ease infinite;
+    }
+
+    @keyframes arrowBounce {
+      0%, 100% { transform: translateX(0); }
+      50% { transform: translateX(5px); }
+    }
+
+    /* Page shadow effect during flip */
+    .page-shadow {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 40px;
+      height: 100%;
+      background: linear-gradient(to left, rgba(0,0,0,0.08), transparent);
+      pointer-events: none;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .page-left-shadow {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 40px;
+      height: 100%;
+      background: linear-gradient(to right, rgba(0,0,0,0.05), transparent);
+      pointer-events: none;
+    }
+
+    /* Cover decoration on back */
+    .back-decoration {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .back-decoration .pattern {
+      width: 80%;
+      height: 80%;
+      border: 2px dashed rgba(180, 140, 110, 0.2);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+    }
+
+    .back-decoration .pattern-icon {
+      font-size: 3rem;
+      opacity: 0.3;
+    }
+
+    .back-decoration .pattern-text {
+      font-family: 'Dancing Script', cursive;
+      color: rgba(160, 96, 90, 0.4);
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .book-container {
+        width: 92vw;
+        max-width: 420px;
+        height: 85vh;
+        height: 85dvh;
+      }
+
+      .letter-content {
+        padding: 1.5rem 1.6rem;
+      }
+
+      .letter-content::before {
+        top: 10px;
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+      }
+
+      .letter-date {
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+      }
+
+      .letter-greeting {
+        font-size: 1.4rem;
+        margin-bottom: 0.7rem;
+      }
+
+      .letter-body {
+        font-size: 0.82rem;
+        line-height: 1.7;
+      }
+
+      .letter-body p {
+        margin-bottom: 0.6rem;
+      }
+
+      .letter-sign {
+        font-size: 1.15rem;
+      }
+
+      .letter-heart {
+        font-size: 1rem;
+      }
+
+      .wax-seal {
+        width: 48px;
+        height: 48px;
+        bottom: 25px;
+      }
+
+      .wax-seal span {
+        font-size: 1.2rem;
+      }
+
+      .flower-scene {
+        width: 190px;
+        height: 220px;
+      }
+
+      .petal.l1 {
+        width: 42px;
+        height: 62px;
+        margin-left: -21px;
+        margin-top: -62px;
+      }
+
+      .petal.l2 {
+        width: 32px;
+        height: 46px;
+        margin-left: -16px;
+        margin-top: -46px;
+      }
+
+      .petal.l3 {
+        width: 22px;
+        height: 32px;
+        margin-left: -11px;
+        margin-top: -32px;
+      }
+
+      .flower-center {
+        width: 24px;
+        height: 24px;
+        margin-left: -12px;
+        margin-top: -12px;
+      }
+
+      .flower-message {
+        font-size: 1.2rem;
+        margin-bottom: 1rem;
+      }
+
+      .flower-bottom-text {
+        font-size: 0.8rem;
+      }
+
+      .stem {
+        height: 80px;
+      }
+
+      .leaf {
+        width: 32px;
+        height: 16px;
+      }
+
+      .nav-hint {
+        font-size: 0.7rem;
+        bottom: 16px;
+      }
+
+      /* Cover responsive */
+      .cover-title {
+        font-size: 1.9rem;
+      }
+
+      .cover-heart {
+        font-size: 2.2rem;
+        margin: 0.8rem 0;
+      }
+
+      .cover-subtitle {
+        font-size: 0.75rem;
+        letter-spacing: 2px;
+      }
+
+      .cover-ornament-top,
+      .cover-ornament-bottom {
+        font-size: 1rem;
+        letter-spacing: 5px;
+      }
+
+      .cover-ornament-top {
+        margin-bottom: 1rem;
+      }
+
+      .cover-ornament-bottom {
+        margin-top: 1rem;
+      }
+
+      .cover-hint {
+        font-size: 0.7rem;
+        bottom: 28px;
+      }
+
+      .cover-front::before {
+        top: 12px;
+        bottom: 12px;
+        left: 12px;
+        right: 12px;
+      }
+
+      .cover-front::after {
+        top: 18px;
+        bottom: 18px;
+        left: 18px;
+        right: 18px;
+      }
+
+      .corner-deco {
+        width: 22px;
+        height: 22px;
+      }
+
+      .corner-deco.top-left {
+        top: 24px;
+        left: 24px;
+      }
+
+      .corner-deco.top-right {
+        top: 24px;
+        right: 24px;
+      }
+
+      .corner-deco.bottom-left {
+        bottom: 24px;
+        left: 24px;
+      }
+
+      .corner-deco.bottom-right {
+        bottom: 24px;
+        right: 24px;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .book-container {
+        width: 95vw;
+        max-width: 360px;
+      }
+
+      .cover-title {
+        font-size: 1.6rem;
+      }
+
+      .letter-greeting {
+        font-size: 1.2rem;
+      }
+
+      .letter-body {
+        font-size: 0.76rem;
+        line-height: 1.6;
+      }
+
+      .flower-scene {
+        width: 160px;
+        height: 190px;
+      }
+
+      .petal.l1 {
+        width: 36px;
+        height: 54px;
+        margin-left: -18px;
+        margin-top: -54px;
+      }
+
+      .petal.l2 {
+        width: 28px;
+        height: 40px;
+        margin-left: -14px;
+        margin-top: -40px;
+      }
+
+      .petal.l3 {
+        width: 18px;
+        height: 26px;
+        margin-left: -9px;
+        margin-top: -26px;
+      }
+
+      .flower-message {
+        font-size: 1.05rem;
+      }
+    }
+
+    /* Glowing effect on flower page */
+    .glow-bg {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(232, 86, 124, 0.15), transparent 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -55%);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    .glow-bg.visible {
+      animation: glowPulse 3s ease infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { opacity: 0.5; transform: translate(-50%, -55%) scale(1); }
+      50% { opacity: 0.8; transform: translate(-50%, -55%) scale(1.1); }
+    }
+
+    /* ========== BOOK COVER ========== */
+    .cover-front {
+      background: linear-gradient(155deg, #6b1d30 0%, #4a1025 35%, #3a0c1c 65%, #2a0815 100%);
+      box-shadow: inset 0 0 80px rgba(0,0,0,0.3), 4px 4px 25px rgba(0,0,0,0.5);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Gold double border */
+    .cover-front::before {
+      content: '';
+      position: absolute;
+      top: 18px;
+      bottom: 18px;
+      left: 18px;
+      right: 18px;
+      border: 2px solid rgba(212, 175, 55, 0.35);
+      border-radius: 4px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-front::after {
+      content: '';
+      position: absolute;
+      top: 26px;
+      bottom: 26px;
+      left: 26px;
+      right: 26px;
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Leather texture overlay */
+    .cover-texture {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 30%, rgba(255,255,255,0.03) 0%, transparent 50%),
+        radial-gradient(circle at 80% 70%, rgba(255,255,255,0.02) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .cover-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100%;
+      padding: 3rem 2rem;
+    }
+
+    .cover-ornament-top,
+    .cover-ornament-bottom {
+      color: rgba(212, 175, 55, 0.3);
+      font-size: 1.4rem;
+      letter-spacing: 8px;
+    }
+
+    .cover-ornament-top {
+      margin-bottom: 1.5rem;
+    }
+
+    .cover-ornament-bottom {
+      margin-top: 1.5rem;
+    }
+
+    .cover-title {
+      font-family: 'Dancing Script', cursive;
+      color: #d4af37;
+      font-size: 2.4rem;
+      text-align: center;
+      text-shadow: 0 2px 15px rgba(212, 175, 55, 0.3), 0 0 40px rgba(212, 175, 55, 0.1);
+      line-height: 1.3;
+    }
+
+    .cover-heart {
+      font-size: 2.8rem;
+      margin: 1.2rem 0;
+      animation: heartBeat 2s ease infinite;
+      filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
+    }
+
+    .cover-subtitle {
+      font-family: 'Lora', serif;
+      color: rgba(212, 175, 55, 0.55);
+      font-size: 0.85rem;
+      text-align: center;
+      font-style: italic;
+      letter-spacing: 3px;
+      text-transform: lowercase;
+    }
+
+    .cover-hint {
+      position: absolute;
+      bottom: 35px;
+      font-family: 'Lora', serif;
+      color: rgba(212, 175, 55, 0.35);
+      font-size: 0.75rem;
+      font-style: italic;
+      letter-spacing: 1px;
+      animation: hintPulse 2.5s ease infinite;
+      z-index: 2;
+    }
+
+    .cover-back {
+      background: linear-gradient(170deg, #f5ebe4 0%, #edd5c8 100%);
+      box-shadow: inset 0 0 40px rgba(180, 140, 110, 0.1), -4px 4px 20px rgba(0,0,0,0.2);
+    }
+
+    /* Book binding shadow on left */
+    .binding-shadow {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 20px;
+      height: 100%;
+      background: linear-gradient(to right, rgba(0,0,0,0.12), transparent);
+      pointer-events: none;
+      z-index: 5;
+      border-radius: 8px 0 0 8px;
+    }
+
+    /* Cover corner decorations */
+    .corner-deco {
+      position: absolute;
+      width: 30px;
+      height: 30px;
+      border-color: rgba(212, 175, 55, 0.25);
+      border-style: solid;
+      z-index: 2;
+    }
+
+    .corner-deco.top-left {
+      top: 34px;
+      left: 34px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .corner-deco.top-right {
+      top: 34px;
+      right: 34px;
+      border-width: 2px 2px 0 0;
+    }
+
+    .corner-deco.bottom-left {
+      bottom: 34px;
+      left: 34px;
+      border-width: 0 0 2px 2px;
+    }
+
+    .corner-deco.bottom-right {
+      bottom: 34px;
+      right: 34px;
+      border-width: 0 2px 2px 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Particles -->
+  <div class="particles" id="particles"></div>
+
+  <!-- Book -->
+  <div class="book-container">
+    <div class="book" id="book">
+
+      <!-- Cover Page - flips first -->
+      <div class="page" id="page0" onclick="flipCover()" style="z-index: 3;">
+        <div class="page-front cover-front">
+          <div class="cover-texture"></div>
+          <div class="page-shadow"></div>
+          <div class="binding-shadow"></div>
+          <div class="corner-deco top-left"></div>
+          <div class="corner-deco top-right"></div>
+          <div class="corner-deco bottom-left"></div>
+          <div class="corner-deco bottom-right"></div>
+          <div class="cover-content">
+            <div class="cover-ornament-top">❧ ✦ ❧</div>
+            <div class="cover-title">For Ma'am<br>Kristel</div>
+            <div class="cover-heart">💌</div>
+            <div class="cover-subtitle">May 15, 2026</div>
+            <div class="cover-ornament-bottom">❧ ✦ ❧</div>
+          </div>
+          <div class="cover-hint">tap to open →</div>
+        </div>
+        <div class="page-back cover-back">
+          <div class="page-left-shadow"></div>
+          <div class="back-decoration">
+            <div class="pattern">
+              <div class="pattern-icon">📖</div>
+              <div class="pattern-text">Every story begins with a single page...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 1 (Letter) - This page flips -->
+      <div class="page" id="page1" onclick="flipPage()" style="z-index: 2;">
+        <!-- Front of Page 1 - The Letter -->
+        <div class="page-front page-1-front">
+          <div class="page-shadow"></div>
+          <div class="binding-shadow"></div>
+          <div class="letter-content">
+            <div class="letter-date">halaaaa, gumaganto na'ko😭 AHAHAHAA</div>
+            <div class="letter-greeting">My Dearest,</div>
+            <div class="letter-body">
+              <p>Hello ma’am, congratulations po sa pag-finish ng OJT mo! 🎉 Good luck sa next journey mo, and I know na magiging successful ka kasi sobrang sipag and dedicated mo sa lahat ng ginagawa mo.</p>
+              <p>Ahmmm… totoo po na may crush ako sa’yo. Dito ko na lang sinabi sa letter kasi sobrang nahihiya ako 😖. Habang tumatagal kasi, lalo kitang hinahangaan, lalo na kapag nakikita kitang nakangiti kasi grabe yung smiley eyes mo, doon talaga ako nanghihina ackkkk. ❤️</p>
+              <p>Sana rin matanggap mo yung gift ko para sa’yo. Gusto ko lang maging memorable yung last day mo. Sorry rin kasi hindi ako bumili ng flowers since sensitive yung nose mo, natakot ako baka sumakit ulo mo. I just wanted to give you something simple because I think deserve mo rin ma-appreciate. Thank you kasi isa ka sa mga naging dahilan kung bakit naging special yung time ko sa Alpha. 😊</p>
+              
+            </div>
+            <div class="letter-sign">Cj ❤️</div>
+            <div class="letter-heart">💌</div>
+          </div>
+          <div class="wax-seal"><span>♥</span></div>
+          <div class="nav-hint">
+            Turn the page <span class="nav-arrow">→</span>
+          </div>
+        </div>
+
+        <!-- Back of Page 1 -->
+        <div class="page-back page-1-back">
+          <div class="page-left-shadow"></div>
+          <div class="back-decoration">
+            <div class="pattern">
+              <div class="pattern-icon">🌹</div>
+              <div class="pattern-text">A flower for you...</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Page 2 (Flower) - Base page -->
+      <div class="page" id="page2" style="z-index: 0;">
+        <!-- Front of Page 2 - 3D Flower -->
+        <div class="page-front page-2-front">
+          <div class="binding-shadow"></div>
+          <div class="flower-page">
+            <div class="glow-bg" id="glowBg"></div>
+
+            <div class="flower-message" id="flowerMessage">
+          "Where words fail, flowers speak." 🌷
+            </div>
+
+            <div class="flower-scene" id="flowerScene">
+              <div class="flower-3d" id="flower3d">
+                <!-- Outer Petals -->
+                <div class="petal-layer">
+                  <div class="petal l1"></div>
+                  <div class="petal l1"></div>
+                  <div class="petal l1"></div>
+                  <div class="petal l1"></div>
+                  <div class="petal l1"></div>
+                  <div class="petal l1"></div>
+                  <div class="petal l1"></div>
+                  <div class="petal l1"></div>
+                </div>
+                <!-- Inner Petals -->
+                <div class="petal-layer">
+                  <div class="petal l2"></div>
+                  <div class="petal l2"></div>
+                  <div class="petal l2"></div>
+                  <div class="petal l2"></div>
+                  <div class="petal l2"></div>
+                  <div class="petal l2"></div>
+                  <div class="petal l2"></div>
+                  <div class="petal l2"></div>
+                </div>
+                <!-- Center Petals -->
+                <div class="petal-layer">
+                  <div class="petal l3"></div>
+                  <div class="petal l3"></div>
+                  <div class="petal l3"></div>
+                  <div class="petal l3"></div>
+                  <div class="petal l3"></div>
+                  <div class="petal l3"></div>
+                </div>
+                <!-- Center -->
+                <div class="flower-center"></div>
+                <!-- Stem -->
+                <div class="stem"></div>
+                <!-- Leaves -->
+                <div class="leaf leaf-left"></div>
+                <div class="leaf leaf-right"></div>
+              </div>
+            </div>
+
+            <!-- Floating petals container -->
+            <div id="floatingPetals" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none;"></div>
+            <!-- Sparkles container -->
+            <div id="sparkles" style="position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none;"></div>
+
+            <div class="flower-bottom-text" id="flowerBottomText">
+              “If there’s a next time, I’ll give you real flowers na (pero no pressureeee).”
+            </div>
+          </div>
+        </div>
+
+        <!-- Back of Page 2 -->
+        <div class="page-back page-2-back">
+          <div class="back-decoration">
+            <div class="pattern">
+              <div class="pattern-icon">💕</div>
+              <div class="pattern-text">The End... or just the beginning?</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Flip back button -->
+  <button id="flipBackBtn" onclick="flipBack()" style="
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,150,180,0.25);
+    color: rgba(255,180,200,0.85);
+    padding: 12px 28px;
+    border-radius: 30px;
+    font-family: 'Dancing Script', cursive;
+    font-size: 1rem;
+    cursor: pointer;
+    z-index: 100;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.3s ease;
+    display: none;
+    white-space: nowrap;
+    min-height: 44px;
+  ">← Go back</button>
+
+  <script>
+    // Particles background
+    const particlesContainer = document.getElementById('particles');
+    for (let i = 0; i < 25; i++) {
+      const particle = document.createElement('div');
+      particle.className = 'particle';
+      particle.style.left = Math.random() * 100 + '%';
+      particle.style.width = (Math.random() * 4 + 2) + 'px';
+      particle.style.height = particle.style.width;
+      particle.style.animationDuration = (Math.random() * 10 + 8) + 's';
+      particle.style.animationDelay = (Math.random() * 10) + 's';
+      particle.style.background = `rgba(${200 + Math.random()*55}, ${100 + Math.random()*80}, ${150 + Math.random()*50}, ${0.2 + Math.random()*0.3})`;
+      particlesContainer.appendChild(particle);
+    }
+
+    // Page state: 0=cover, 1=letter, 2=flower
+    let currentPage = 0;
+    let flowerAnimated = false;
+
+    function flipCover() {
+      if (currentPage !== 0) return;
+      currentPage = 1;
+
+      const page0 = document.getElementById('page0');
+      page0.classList.add('flipped');
+      page0.style.zIndex = 10;
+
+      setTimeout(() => {
+        page0.style.zIndex = 0;
+      }, 1200);
+
+      updateBackButton();
+    }
+
+    function flipPage() {
+      if (currentPage !== 1) return;
+      currentPage = 2;
+
+      const page1 = document.getElementById('page1');
+      page1.classList.add('flipped');
+      page1.style.zIndex = 10;
+
+      setTimeout(() => {
+        page1.style.zIndex = 0;
+      }, 1200);
+
+      updateBackButton();
+
+      // Trigger flower animation after page flip
+      setTimeout(() => {
+        animateFlower();
+      }, 800);
+    }
+
+    function flipBack() {
+      if (currentPage === 2) {
+        // Go back to letter
+        currentPage = 1;
+        const page1 = document.getElementById('page1');
+        page1.classList.remove('flipped');
+        page1.style.zIndex = 2;
+
+        resetFlower();
+      } else if (currentPage === 1) {
+        // Go back to cover
+        currentPage = 0;
+        const page0 = document.getElementById('page0');
+        page0.classList.remove('flipped');
+        page0.style.zIndex = 3;
+      }
+
+      updateBackButton();
+    }
+
+    function updateBackButton() {
+      const btn = document.getElementById('flipBackBtn');
+      if (currentPage === 0) {
+        btn.style.display = 'none';
+      } else if (currentPage === 1) {
+        btn.style.display = 'block';
+        btn.textContent = '← Back to cover';
+      } else if (currentPage === 2) {
+        btn.style.display = 'block';
+        btn.textContent = '← Back to letter';
+      }
+    }
+
+    function animateFlower() {
+      if (flowerAnimated) return;
+      flowerAnimated = true;
+
+      const flowerScene = document.getElementById('flowerScene');
+      flowerScene.classList.add('visible');
+
+      const flowerMessage = document.getElementById('flowerMessage');
+      flowerMessage.classList.add('visible');
+
+      const flowerBottomText = document.getElementById('flowerBottomText');
+      flowerBottomText.classList.add('visible');
+
+      const glowBg = document.getElementById('glowBg');
+      glowBg.classList.add('visible');
+
+      setTimeout(() => {
+        spawnFloatingPetals();
+      }, 1000);
+
+      setTimeout(() => {
+        spawnSparkles();
+      }, 600);
+    }
+
+    function resetFlower() {
+      flowerAnimated = false;
+
+      const flowerScene = document.getElementById('flowerScene');
+      flowerScene.classList.remove('visible');
+
+      const flowerMessage = document.getElementById('flowerMessage');
+      flowerMessage.classList.remove('visible');
+
+      const flowerBottomText = document.getElementById('flowerBottomText');
+      flowerBottomText.classList.remove('visible');
+
+      const glowBg = document.getElementById('glowBg');
+      glowBg.classList.remove('visible');
+
+      document.getElementById('floatingPetals').innerHTML = '';
+      document.getElementById('sparkles').innerHTML = '';
+    }
+
+    function spawnFloatingPetals() {
+      const container = document.getElementById('floatingPetals');
+
+      for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+          const petal = document.createElement('div');
+          petal.className = 'floating-petal visible';
+          petal.style.left = (40 + Math.random() * 20) + '%';
+          petal.style.top = (30 + Math.random() * 20) + '%';
+          petal.style.setProperty('--tx', (Math.random() * 200 - 100) + 'px');
+          petal.style.setProperty('--ty', (Math.random() * -150 - 50) + 'px');
+          petal.style.setProperty('--tr', (Math.random() * 360) + 'deg');
+          petal.style.width = (8 + Math.random() * 10) + 'px';
+          petal.style.height = petal.style.width;
+          petal.style.background = ['#e8567c', '#f2799a', '#f9a0b8', '#fcc', '#d94470'][Math.floor(Math.random() * 5)];
+          container.appendChild(petal);
+
+          setTimeout(() => {
+            petal.remove();
+          }, 3000);
+        }, i * 200);
+      }
+
+      if (currentPage === 2) {
+        setTimeout(() => {
+          if (currentPage === 2) spawnFloatingPetals();
+        }, 3000);
+      }
+    }
+
+    function spawnSparkles() {
+      const container = document.getElementById('sparkles');
+
+      for (let i = 0; i < 8; i++) {
+        setTimeout(() => {
+          const sparkle = document.createElement('div');
+          sparkle.className = 'sparkle visible';
+          sparkle.style.left = (30 + Math.random() * 40) + '%';
+          sparkle.style.top = (25 + Math.random() * 30) + '%';
+          sparkle.style.width = (3 + Math.random() * 5) + 'px';
+          sparkle.style.height = sparkle.style.width;
+          container.appendChild(sparkle);
+
+          setTimeout(() => sparkle.remove(), 1000);
+        }, i * 150);
+      }
+
+      if (currentPage === 2) {
+        setTimeout(() => {
+          if (currentPage === 2) spawnSparkles();
+        }, 2000);
+      }
+    }
+  </script>
+<script src=></script>
+</body>
+</html>
